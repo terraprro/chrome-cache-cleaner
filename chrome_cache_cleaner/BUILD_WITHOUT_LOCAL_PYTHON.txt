@@ -1,0 +1,11 @@
+BUILD WINDOWS EXE WITHOUT INSTALLING PYTHON ON YOUR PC
+
+The included GitHub Actions workflow builds the EXE on a hosted Windows runner.
+1. Create a GitHub repository.
+2. Upload all files from this ZIP, including the hidden .github/workflows/build-windows.yml file.
+3. Open the repository's Actions tab.
+4. Select "Build Windows EXE" and click "Run workflow".
+5. When the run completes, open it and download the "ChromeCacheCleaner-Windows" artifact.
+6. Extract ChromeCacheCleaner.exe from the downloaded artifact.
+
+No Python installation is required on your own Windows computer. A GitHub account is required.
