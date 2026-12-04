@@ -1,5 +1,5 @@
 
-name: Build Chrome Cache Cleaner
+name: Build Chrome Cache Cleaner v2
 
 on:
   workflow_dispatch:
@@ -19,14 +19,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install PyInstaller
-        run: pip install pyinstaller
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller -r requirements.txt
 
       - name: Build EXE
-        run: pyinstaller --onefile --noconsole --name ChromeCacheCleaner chrome_cache_cleaner/chrome_cache_cleaner.py
+        run: pyinstaller --onefile --noconsole --name ChromeCacheCleaner --collect-all pystray --collect-all PIL chrome_cache_cleaner/chrome_cache_cleaner.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: ChromeCacheCleaner-Windows
+          name: ChromeCacheCleaner-v2-Windows
           path: dist/ChromeCacheCleaner.exe
